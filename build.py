@@ -138,17 +138,25 @@ def parse_feed(data):
     return entries
 
 
+def describe(data):
+    """Short description of what a site sent back, for the problems list."""
+    head = re.sub(r"\s+", " ", data[:160].decode("utf-8", "replace")).strip()
+    n = data.count(b"<item") + data.count(b"<entry")
+    return f"Received {len(data)} bytes, {n} item/entry tags. Starts: {head}"
+
+
 def load_source(src):
     """Returns (entries, problem_message_or_None)."""
     url = feed_url(src)
     if url is None:
         return [], "page reader not built yet" if src["type"] == "page" else "no feed address"
     try:
-        entries = parse_feed(fetch(url))
+        data = fetch(url)
+        entries = parse_feed(data)
     except Exception as e:  # network, HTTP, bad XML: report it, keep going
         return [], f"{type(e).__name__}: {e}"
     if not entries:
-        return [], "feed loaded but had no entries"
+        return [], "feed loaded but had no entries. " + describe(data)
     return entries, None
 
 
@@ -226,7 +234,7 @@ def render(sources, results, now, rules=()):
     buttons = ['<button data-folder="all" class="on">All</button>'] + [
         f'<button data-folder="{esc(f)}">{esc(f.capitalize())}</button>' for f in folders]
     if rules:
-        buttons.append(f'<button data-folder="hidden" class="quiet">Hidden ({n_hidden})</button>')
+        buttons.append(f'<button data-folder="hidden" class="quiet">Hidden {n_hidden}</button>')
 
     page_sources = [x for x in sources if x["type"] == "page" and x["site"].startswith(("http://", "https://"))]
     if page_sources:
@@ -271,15 +279,15 @@ TEMPLATE = """<!DOCTYPE html>
 * {{ box-sizing:border-box; }}
 body {{ margin:0; background:var(--bg); color:var(--head); font:17px/1.4 -apple-system, system-ui, Georgia, serif; }}
 main {{ max-width:720px; margin:0 auto; padding:0 16px 60px; }}
-nav {{ position:sticky; top:0; background:var(--bar); margin:0 -16px; padding:10px 16px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:6px; }}
-nav button {{ font:inherit; font-size:14px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--head); cursor:pointer; }}
+nav {{ position:sticky; top:0; background:var(--bar); margin:0 -16px; padding:10px 16px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:5px; }}
+nav button {{ font:inherit; font-size:13px; padding:5px 10px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--head); cursor:pointer; }}
 nav button.on {{ background:var(--acc); border-color:var(--acc); color:var(--bg); font-weight:600; }}
-nav button.quiet {{ color:var(--src); margin-left:auto; }}
+nav button.quiet {{ color:var(--src); }}
 ul {{ list-style:none; margin:0; padding:0; }}
 #feed li {{ padding:12px 0; border-bottom:1px solid var(--card); }}
 #feed li.day {{ padding:20px 0 6px; border:0; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--acc); font-weight:600; }}
-#feed a {{ color:var(--head); text-decoration:none; font-weight:600; }}
-#feed a:visited {{ color:var(--src); font-weight:400; }}
+#feed a {{ color:var(--head); text-decoration:none; font-weight:400; }}
+#feed a:visited {{ color:var(--src); }}
 #sites li {{ padding:14px 0; border-bottom:1px solid var(--card); }}
 #sites a {{ color:var(--head); text-decoration:none; font-weight:600; font-size:18px; }}
 .meta {{ font-size:13px; color:var(--src); margin-top:3px; }}
