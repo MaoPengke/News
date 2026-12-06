@@ -1,0 +1,16 @@
+# Filters: one rule per line. Anything after # is ignored.
+# A headline that matches ANY rule is hidden from All and every folder,
+# and appears under "Hidden" with the rule that caught it.
+#
+#   trump              whole word, any capitalization
+#   election*          starts with "election" (election, elections)
+#   supreme court      a phrase
+#   senate + budget    both words must be in the headline
+#   url:/sports/       the article's address contains this
+#   cat:Politics       the feed tagged the article with this category
+
+trump
+vance
+election*
+congress
+senate
