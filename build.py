@@ -5,6 +5,7 @@ Standard library only. Run:  python3 build.py
 """
 import csv
 import html
+import shutil
 import re
 import sys
 import time
@@ -266,14 +267,18 @@ def render(sources, results, now, rules=()):
         stamp=stamp,
         count=len(items) - n_hidden,
         sites=sites_html,
+        icon=ICON_TAG if (HERE / "favicon.png").exists() else "",
     )
 
+
+ICON_TAG = '<link rel="icon" type="image/png" href="favicon.png">'
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>News</title>
+{icon}
 <style>
 :root {{ --bg:#040F16; --bar:#040F16; --card:#001242; --line:#005E7C; --acc:#0094C6; --head:#C9DCE8; --btn:#ffffff; --src:#8696A2; --seen:#66737D; }}
 * {{ box-sizing:border-box; }}
@@ -351,6 +356,8 @@ def main():
     page = render(sources, results, datetime.now(timezone.utc), load_rules(FILTERS_PATH))
     OUT_PATH.parent.mkdir(exist_ok=True)
     OUT_PATH.write_text(page, encoding="utf-8")
+    if (HERE / "favicon.png").exists():
+        shutil.copy(HERE / "favicon.png", OUT_PATH.parent / "favicon.png")
     bad = sum(1 for _, p in results if p)
     print(f"{len(sources)} sources, {bad} with problems, {time.time()-started:.1f}s -> {OUT_PATH}")
 
