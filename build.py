@@ -275,19 +275,19 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="robots" content="noindex, nofollow">
 <title>News</title>
 <style>
-:root {{ --bg:#000022; --bar:#040F16; --card:#001242; --line:#005E7C; --acc:#0094C6; --head:#ffffff; --src:#9aa3ab; }}
+:root {{ --bg:#040F16; --bar:#040F16; --card:#001242; --line:#005E7C; --acc:#0094C6; --head:#C9DCE8; --btn:#ffffff; --src:#8696A2; --seen:#66737D; }}
 * {{ box-sizing:border-box; }}
-body {{ margin:0; background:var(--bg); color:var(--head); font:17px/1.4 -apple-system, system-ui, Georgia, serif; }}
+body {{ margin:0; background:var(--bg); color:var(--head); font:17px/1.5 -apple-system, system-ui, Georgia, serif; letter-spacing:.012em; -webkit-font-smoothing:antialiased; }}
 main {{ max-width:720px; margin:0 auto; padding:0 16px 60px; }}
 nav {{ position:sticky; top:0; background:var(--bar); margin:0 -16px; padding:10px 16px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:5px; }}
-nav button {{ font:inherit; font-size:13px; padding:5px 10px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--head); cursor:pointer; }}
+nav button {{ font:inherit; font-size:13px; padding:5px 10px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--btn); cursor:pointer; }}
 nav button.on {{ background:var(--acc); border-color:var(--acc); color:var(--bg); font-weight:600; }}
 nav button.quiet {{ color:var(--src); }}
 ul {{ list-style:none; margin:0; padding:0; }}
-#feed li {{ padding:12px 0; border-bottom:1px solid var(--card); }}
+#feed li {{ padding:12px 0; border-bottom:1px solid #0b2230; }}
 #feed li.day {{ padding:20px 0 6px; border:0; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--acc); font-weight:600; }}
 #feed a {{ color:var(--head); text-decoration:none; font-weight:400; }}
-#feed a:visited {{ color:var(--src); }}
+#feed a:visited {{ color:var(--seen); }}
 #sites li {{ padding:14px 0; border-bottom:1px solid var(--card); }}
 #sites a {{ color:var(--head); text-decoration:none; font-weight:600; font-size:18px; }}
 .meta {{ font-size:13px; color:var(--src); margin-top:3px; }}
